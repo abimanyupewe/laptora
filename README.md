@@ -32,7 +32,7 @@ enam kriteria numerik `harga`/`price`, `ram_gb`/`ram_capacity_gb`, `storage_gb`/
 ```
 app.py                     # entry point Streamlit (navbar atas + logo)
 data_raw/                  # arsip dataset mentah (tidak dibaca aplikasi)
-data_clean/                # laptops_clean.csv dari Colab (tidak di-commit)
+data_clean/                # dataset bersih hasil Colab (di-commit)
 src/
   config/settings.py       # path dataset, kurs tampilan, profil
   domain/
