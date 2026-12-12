@@ -1,0 +1,14 @@
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#4F46E5"
+backgroundColor = "#F7F1E3"
+secondaryBackgroundColor = "#FFFCF4"
+textColor = "#241F18"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+
+[[theme.fontFaces]]
+family = "Archivo"
+url = "https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&display=swap"

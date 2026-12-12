@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Dataset tidak ikut version control
+data_raw/*.csv
+data_clean/*.csv
+!data_raw/.gitkeep
+!data_clean/.gitkeep
