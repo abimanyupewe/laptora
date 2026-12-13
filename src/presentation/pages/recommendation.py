@@ -15,6 +15,18 @@ DESKRIPSI_PROFIL = {
     "Gaming": "Prioritas GPU dan CPU dengan toleransi harga lebih tinggi.",
 }
 
+URUTAN = ["Peringkat 1 ke bawah", "Peringkat bawah ke atas"]
+PER_HALAMAN = 5
+
+
+def _reset_halaman() -> None:
+    st.session_state["halaman_hasil"] = 1
+
+
+def _geser_halaman(delta: int, maks: int) -> None:
+    halaman = st.session_state.get("halaman_hasil", 1) + delta
+    st.session_state["halaman_hasil"] = max(1, min(maks, halaman))
+
 
 def parse_anggaran(teks: str) -> float | None:
     """Ubah input anggaran (juta Rupiah) jadi float; terima koma atau titik."""
@@ -77,6 +89,7 @@ def render() -> None:
             else:
                 st.session_state["hasil"] = hasil
                 st.session_state["signature"] = (profil, float(budget))
+                st.session_state["halaman_hasil"] = 1
                 st.session_state.pop("detail_indeks", None)
 
     if budget is not None:
@@ -118,14 +131,44 @@ def _render_hasil(profil: str, budget: float, df) -> None:
     with st.container(border=True):
         render_merek(hasil.hasil, "Merek pada laptop yang lolos anggaran")
 
-    top_n = st.slider(
-        "Jumlah rekomendasi ditampilkan",
-        5,
-        25,
-        10 if total >= 10 else 5,
-        step=5,
-    )
-    st.write("")
+    kontrol, _ = st.columns([1.4, 2.6])
+    with kontrol:
+        urutan = st.selectbox(
+            "Urutan peringkat",
+            URUTAN,
+            on_change=_reset_halaman,
+            help="Pilih mulai dari peringkat terbaik atau dari peringkat terakhir.",
+        )
 
-    for indeks, baris in hasil.hasil.head(top_n).iterrows():
+    data = hasil.hasil.iloc[::-1] if urutan == URUTAN[1] else hasil.hasil
+    jumlah_halaman = max(1, -(-total // PER_HALAMAN))
+    halaman = min(st.session_state.get("halaman_hasil", 1), jumlah_halaman)
+    st.session_state["halaman_hasil"] = halaman
+
+    mulai = (halaman - 1) * PER_HALAMAN
+    selesai = min(mulai + PER_HALAMAN, total)
+
+    nav_kiri, nav_info, nav_kanan = st.columns([1, 2, 1], vertical_alignment="center")
+    with nav_kiri:
+        st.button(
+            "← Sebelumnya",
+            disabled=halaman <= 1,
+            on_click=_geser_halaman,
+            args=(-1, jumlah_halaman),
+        )
+    with nav_info:
+        st.markdown(
+            f"<div class='laptora-pagination'>Halaman {halaman} dari {jumlah_halaman} "
+            f"· menampilkan {mulai + 1}–{selesai} dari {total}</div>",
+            unsafe_allow_html=True,
+        )
+    with nav_kanan:
+        st.button(
+            "Berikutnya →",
+            disabled=halaman >= jumlah_halaman,
+            on_click=_geser_halaman,
+            args=(1, jumlah_halaman),
+        )
+
+    for indeks, baris in data.iloc[mulai:selesai].iterrows():
         render_kartu(baris, indeks)

@@ -4,6 +4,7 @@ import pandas as pd
 import streamlit as st
 
 from src.domain.criteria import LABEL_KRITERIA, SIFAT_KRITERIA
+from src.presentation.components.foto import render_foto
 from src.presentation.components.format import harga_idr, skor
 
 
@@ -78,15 +79,19 @@ def render() -> None:
 
     baris = hasil.hasil.iloc[indeks]
 
-    st.markdown(
-        f"<span class='laptora-rank'>Peringkat {int(baris['peringkat'])}</span>",
-        unsafe_allow_html=True,
-    )
-    st.title(str(baris["name"]))
-    st.markdown(
-        f"<span class='laptora-muted'>{baris['brand']} · {harga_idr(baris['harga'])}</span>",
-        unsafe_allow_html=True,
-    )
+    foto, info = st.columns([0.85, 3.2], vertical_alignment="center")
+    with foto:
+        render_foto(baris, "laptora-foto-detail")
+    with info:
+        st.markdown(
+            f"<span class='laptora-rank'>Peringkat {int(baris['peringkat'])}</span>",
+            unsafe_allow_html=True,
+        )
+        st.title(str(baris["name"]))
+        st.markdown(
+            f"<span class='laptora-muted'>{baris['brand']} · {harga_idr(baris['harga'])}</span>",
+            unsafe_allow_html=True,
+        )
 
     tab_data, tab_skor = st.tabs(["Spesifikasi", "Skor SMART"])
 

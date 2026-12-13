@@ -1,11 +1,28 @@
 """Footer aplikasi: ringkasan, navigasi, dan catatan data."""
 
+from urllib.parse import urlparse
+
 import streamlit as st
 
 from src.presentation.routes import REKOMENDASI, TENTANG_LAPTORA, TENTANG_SMART
 
 
+def _sorot_halaman_aktif() -> None:
+    """Beri garis bawah pada tautan footer untuk halaman yang sedang dibuka."""
+    path = urlparse(st.context.url or "").path.strip("/")
+    if not path:
+        return
+    st.markdown(
+        f"<style>.st-key-footer a[data-testid='stPageLink-NavLink'][href$='{path}'] "
+        "{ background: transparent !important; border-radius: 0 !important; "
+        "box-shadow: inset 0 -2px 0 #4F46E5; color: #241F18 !important; "
+        "font-weight: 600; }</style>",
+        unsafe_allow_html=True,
+    )
+
+
 def render_footer() -> None:
+    _sorot_halaman_aktif()
     with st.container(key="footer"):
         kiri, navigasi, info = st.columns([2, 1, 1.4])
 

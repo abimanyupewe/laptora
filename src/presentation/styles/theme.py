@@ -67,6 +67,21 @@ a[data-testid="stTopNavLink"][aria-current="page"] {
 .laptora-budget { color: #6B6355; font-size: 0.82rem; margin-top: -6px; }
 .laptora-budget strong { color: #4F46E5; }
 .laptora-muted { color: #6B6355; font-size: 0.85rem; }
+.laptora-pagination {
+    text-align: center;
+    color: #6B6355;
+    font-size: 0.85rem;
+    padding-top: 6px;
+}
+.laptora-thumb, .laptora-foto-detail {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background: #FFFCF4;
+    border: 1px solid #E2D6C0;
+    border-radius: 0;
+}
 
 /* Hero dan langkah di landing */
 .laptora-hero {
@@ -181,10 +196,15 @@ a[data-testid="stTopNavLink"][aria-current="page"] {
 .laptora-cta p { color: #E4E1FF; margin: 0; max-width: 560px; }
 
 /* Footer */
+.stApp { overflow-x: hidden; }
+.stMainBlockContainer { padding-bottom: 0 !important; }
 .st-key-footer {
+    width: 100vw;
+    max-width: 100vw !important;
+    margin-left: calc(50% - 50vw);
     border-top: 1px solid #E2D6C0;
     background: #FFFCF4;
-    padding: 36px 40px 12px;
+    padding: 36px calc((100vw - 100%) / 2) 16px;
     margin-top: 48px;
 }
 .st-key-footer h3 { margin: 0 0 8px; }
@@ -214,7 +234,7 @@ a[data-testid="stTopNavLink"][aria-current="page"] {
 @media (max-width: 720px) {
     .laptora-hero { padding: 32px 22px; }
     .laptora-hero h1 { font-size: 2.1rem; }
-    .st-key-footer { padding: 28px 22px 8px; }
+    .st-key-footer { padding: 28px calc((100vw - 100%) / 2) 8px; }
     .laptora-steps, .laptora-stages, .laptora-cards, .laptora-kriteria-grid, .laptora-stats { grid-template-columns: 1fr; }
     .laptora-stat { border-right: none; border-bottom: 1px solid #E2D6C0; }
     .laptora-stat:last-child { border-bottom: none; }

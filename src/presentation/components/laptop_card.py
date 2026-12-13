@@ -2,12 +2,15 @@
 
 import streamlit as st
 
+from src.presentation.components.foto import render_foto
 from src.presentation.components.format import harga_idr, ringkas_spesifikasi, skor
 
 
 def render_kartu(baris, indeks: int) -> None:
     with st.container(border=True):
-        kiri, kanan = st.columns([3, 1.2])
+        foto, kiri, kanan = st.columns([0.7, 3.1, 1.2], vertical_alignment="center")
+        with foto:
+            render_foto(baris, "laptora-thumb")
         with kiri:
             st.markdown(
                 f"<span class='laptora-rank'>Peringkat {int(baris['peringkat'])}</span>",
@@ -27,6 +30,8 @@ def render_kartu(baris, indeks: int) -> None:
                 f"<div class='laptora-score'>Skor SMART <strong>{skor(baris['skor_akhir'])}</strong></div>",
                 unsafe_allow_html=True,
             )
+
+        with st.container(horizontal=True, horizontal_alignment="right"):
             if st.button("Lihat detail →", key=f"detail_{indeks}", type="tertiary"):
                 from src.presentation.routes import DETAIL
 
