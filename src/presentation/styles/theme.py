@@ -89,7 +89,7 @@ a[data-testid="stTopNavLink"][aria-current="page"] {
     border: 1px solid #E2D6C0;
     border-bottom: 3px solid #4F46E5;
     padding: 48px 40px;
-    margin: -48px 0 24px;
+    margin: 0 0 24px;
 }
 .laptora-hero h1 { font-size: 2.9rem; line-height: 1.08; margin: 10px 0 16px; }
 .laptora-hero p { color: #6B6355; font-size: 1.05rem; max-width: 620px; margin: 0; }
@@ -143,6 +143,72 @@ a[data-testid="stTopNavLink"][aria-current="page"] {
 .laptora-step .nomor { color: #4F46E5; font-size: 1.1rem; font-weight: 600; }
 .laptora-step strong { display: block; margin: 6px 0 4px; }
 .laptora-step span { color: #6B6355; font-size: 0.87rem; }
+
+/* Timeline alur di Tentang Laptora */
+.laptora-timeline {
+    position: relative;
+    margin: 14px 0 32px;
+    padding-left: 44px;
+}
+.laptora-timeline::before {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: #E2D6C0;
+}
+.laptora-timeline-item { position: relative; padding-bottom: 22px; }
+.laptora-timeline-item:last-child { padding-bottom: 0; }
+.laptora-timeline-item .nomor {
+    position: absolute;
+    left: -44px;
+    top: 0;
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    background: #4F46E5;
+    color: #F7F1E3;
+    font-family: 'Archivo', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+.laptora-timeline-item strong { display: block; margin: 2px 0 4px; }
+.laptora-timeline-item p { margin: 0; color: #6B6355; font-size: 0.88rem; line-height: 1.5; }
+
+/* Lembar fakta data di Tentang Laptora */
+.laptora-fakta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: #E2D6C0;
+    border: 1px solid #E2D6C0;
+    margin: 12px 0 16px;
+}
+.laptora-fakta-item {
+    background: #FFFCF4;
+    padding: 16px 20px;
+}
+.laptora-fakta-label {
+    display: block;
+    color: #6B6355;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+.laptora-fakta-item strong { display: block; font-size: 1rem; }
+.laptora-fakta-note { display: block; color: #6B6355; font-size: 0.82rem; margin-top: 2px; }
+
+/* Batasan bergaya daftar, bukan kartu */
+.laptora-batasan { border-left: 3px solid #FBBF24; margin: 12px 0 20px; }
+.laptora-batasan-item { padding: 0 0 16px 18px; }
+.laptora-batasan-item:last-child { padding-bottom: 0; }
+.laptora-batasan-item strong { display: block; margin-bottom: 3px; }
+.laptora-batasan-item span { color: #6B6355; font-size: 0.88rem; }
 
 /* Kartu landing */
 .laptora-cards {
@@ -209,7 +275,13 @@ a[data-testid="stTopNavLink"][aria-current="page"] {
 
 /* Footer */
 .stApp { overflow-x: hidden; }
-.stMainBlockContainer { padding-bottom: 0 !important; }
+/* Elemen <style> tidak perlu ikut mengambil ruang flex di atas konten. */
+[data-testid="stElementContainer"]:has(style) { display: none; }
+/* 60px header + 24px jarak konten. */
+.stMainBlockContainer {
+    padding-top: 84px !important;
+    padding-bottom: 0 !important;
+}
 .st-key-footer {
     width: 100vw;
     max-width: 100vw !important;
@@ -244,10 +316,11 @@ a[data-testid="stTopNavLink"][aria-current="page"] {
 .laptora-score { color: #6B6355; font-size: 0.82rem; text-align: right; }
 
 @media (max-width: 720px) {
-    .laptora-hero { padding: 32px 22px; margin-top: -24px; }
+    .laptora-hero { padding: 32px 22px; }
     .laptora-hero h1 { font-size: 2.1rem; }
     .st-key-footer { padding: 28px calc((100vw - 100%) / 2) 8px; }
     .laptora-steps, .laptora-stages, .laptora-cards, .laptora-kriteria-grid, .laptora-stats { grid-template-columns: 1fr; }
+    .laptora-fakta { grid-template-columns: 1fr; }
     .laptora-stat { border-right: none; border-bottom: 1px solid #E2D6C0; }
     .laptora-stat:last-child { border-bottom: none; }
     .laptora-price, .laptora-score { text-align: left; }

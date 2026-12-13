@@ -97,47 +97,60 @@ def render() -> None:
     st.markdown("## Alur penggunaan")
     alur_html = "".join(
         f"""
-        <div class="laptora-step">
+        <div class="laptora-timeline-item">
             <span class="nomor">{nomor}</span>
             <strong>{judul}</strong>
-            <span>{isi}</span>
+            <p>{isi}</p>
         </div>
         """
         for nomor, judul, isi in ALUR
     )
-    render_html(f'<div class="laptora-steps">{alur_html}</div>')
+    render_html(f'<div class="laptora-timeline">{alur_html}</div>')
 
     st.markdown("## Data & metode")
+    fakta = [
+        ("Data mentah", "1.011 baris × 16 kolom", "Arsip scraping di data_raw/"),
+        ("Data bersih", f"{jumlah} baris × 18 kolom", "Dibaca aplikasi dari data_clean/"),
+        ("Pembersihan", "Notebook Colab", "Teks, pergeseran baris, ekstraksi enam kriteria"),
+        ("Harga & GPU", "Rupiah · skor 1–5", "Harga dikonversi; skor GPU dari nama GPU"),
+    ]
+    fakta_html = "".join(
+        f"""
+        <div class="laptora-fakta-item">
+            <span class="laptora-fakta-label">{label}</span>
+            <strong>{nilai}</strong>
+            <span class="laptora-fakta-note">{catatan}</span>
+        </div>
+        """
+        for label, nilai, catatan in fakta
+    )
+    render_html(f'<div class="laptora-fakta">{fakta_html}</div>')
     st.markdown(
-        """
-        - Data mentah hasil scraping berisi 1.011 baris dan 16 kolom, disimpan di `data_raw/`.
-        - Pembersihan dijalankan di notebook Colab: teks dibersihkan, kolom yang bergeser
-          diperbaiki, lalu enam kriteria numerik diekstrak.
-        - Aplikasi hanya membaca CSV bersih (857 baris) dari `data_clean/`; tidak ada
-          pemrosesan dataset saat aplikasi berjalan.
-        - Harga pada dataset sudah dalam Rupiah. Skor GPU skala 1–5 diturunkan dari nama GPU.
-        - Perhitungan memakai SMART dengan bobot per profil; rumus dan catatannya ada di
-          halaman **Tentang SMART**.
-        """
+        "Aplikasi tidak memproses dataset saat berjalan: CSV bersih sudah final dan "
+        "langsung dipakai untuk perhitungan SMART dengan bobot per profil."
     )
 
-    from src.presentation.routes import BERANDA
+    from src.presentation.routes import BERANDA, TENTANG_SMART
 
-    st.page_link(BERANDA, label="Lihat pratinjau dan unduh data di Beranda")
+    tautan_kiri, tautan_kanan = st.columns(2)
+    with tautan_kiri:
+        st.page_link(BERANDA, label="Lihat pratinjau dan unduh data di Beranda")
+    with tautan_kanan:
+        st.page_link(TENTANG_SMART, label="Pelajari rumus dan bobot SMART")
 
     st.markdown("## Batasan")
     batasan_html = "".join(
         f"""
-        <div class="laptora-card">
-            <h3>{judul}</h3>
-            <p>{isi}</p>
+        <div class="laptora-batasan-item">
+            <strong>{judul}</strong>
+            <span>{isi}</span>
         </div>
         """
         for judul, isi in BATASAN
     )
-    render_html(f'<div class="laptora-cards">{batasan_html}</div>')
+    render_html(f'<div class="laptora-batasan">{batasan_html}</div>')
 
-    st.info(
+    st.caption(
         "Laptora adalah alat bantu keputusan. Harga dan stok dapat berubah di marketplace, "
         "jadi tetap bandingkan dengan informasi terbaru sebelum membeli."
     )

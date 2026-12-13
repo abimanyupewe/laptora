@@ -30,6 +30,17 @@ def _label_singkat(kriteria: str) -> str:
     return LABEL_KRITERIA[kriteria].split(" (")[0]
 
 
+def _kartu_rumus(
+    judul: str, ringkas: str, rumus: str, simbol: str, contoh: str
+) -> None:
+    with st.container(border=True):
+        st.markdown(f"**{judul}**")
+        st.caption(ringkas)
+        st.latex(rumus)
+        st.markdown(simbol)
+        st.caption(contoh)
+
+
 def render() -> None:
     st.title("Tentang SMART")
     st.markdown(
@@ -96,13 +107,55 @@ def render() -> None:
     )
 
     st.markdown("## Rumus")
-    st.markdown(
-        """
-        - Normalisasi bobot: $w_j = W_j \\,/\\, \\sum W_j$
-        - Utility benefit: $u_j = (x_{ij} - C_{\\min}) \\,/\\, (C_{\\max} - C_{\\min})$
-        - Utility cost: $u_j = (C_{\\max} - x_{ij}) \\,/\\, (C_{\\max} - C_{\\min})$
-        - Skor akhir: $u(a_i) = \\sum_j w_j \\times u_j(a_i)$
-        """
+    st.caption(
+        "Empat langkah mengubah nilai mentah menjadi skor 0–1. Urutannya sama dengan "
+        "alur perhitungan di atas."
+    )
+
+    baris_pertama = st.columns(2)
+    with baris_pertama[0]:
+        _kartu_rumus(
+            "1 · Normalisasi bobot",
+            "Bobot mentah tiap profil dibagi totalnya agar jumlah bobot = 1.",
+            r"w_j = \frac{W_j}{\sum_{k=1}^{n} W_k}",
+            "$W_j$ = bobot mentah kriteria ke-$j$ · $w_j$ = bobot setelah normalisasi · "
+            "$n = 6$ kriteria.",
+            "Mahasiswa: $W_{harga} = 30$ dari total 100 → $w_{harga} = 30/100 = 0{,}30$.",
+        )
+    with baris_pertama[1]:
+        _kartu_rumus(
+            "2 · Utility benefit",
+            "Untuk RAM, storage, jumlah core, skor GPU, dan rating: makin besar makin baik.",
+            r"u_{ij} = \frac{x_{ij} - \min_j}{\max_j - \min_j}",
+            "$x_{ij}$ = nilai laptop $i$ pada kriteria $j$ · $\\min_j$ dan $\\max_j$ = "
+            "nilai terkecil dan terbesar pada kriteria itu di antara kandidat.",
+            "RAM kandidat 8–32 GB; laptop 16 GB → $(16-8)/(32-8) = 0{,}33$.",
+        )
+
+    baris_kedua = st.columns(2)
+    with baris_kedua[0]:
+        _kartu_rumus(
+            "3 · Utility cost",
+            "Hanya untuk harga: makin murah makin baik.",
+            r"u_{ij} = \frac{\max_j - x_{ij}}{\max_j - \min_j}",
+            "$x_{ij}$ = harga laptop $i$ · $\\min_j$ dan $\\max_j$ = harga terendah dan "
+            "tertinggi di antara kandidat.",
+            "Harga kandidat Rp8–20 juta; laptop Rp12 juta → $(20-12)/(20-8) = 0{,}67$.",
+        )
+    with baris_kedua[1]:
+        _kartu_rumus(
+            "4 · Skor akhir",
+            "Utility tiap kriteria dikali bobotnya, lalu dijumlahkan.",
+            r"S_i = \sum_{j=1}^{n} w_j \, u_{ij}",
+            "$S_i$ = skor akhir laptop $i$ · $w_j$ = bobot ternormalisasi · "
+            "$u_{ij}$ = utility laptop $i$ pada kriteria $j$.",
+            "Kontribusi harga: $0{,}30 \\times 0{,}67 = 0{,}201$. Skor akhir adalah jumlah "
+            "kontribusi keenam kriteria.",
+        )
+
+    st.caption(
+        "Karena setiap utility bernilai 0–1, skor akhir juga 0–1. Laptop dengan skor "
+        "terbesar menempati peringkat pertama."
     )
 
     st.markdown("## Catatan perhitungan")
