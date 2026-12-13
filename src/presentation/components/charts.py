@@ -4,6 +4,9 @@ import pandas as pd
 import streamlit as st
 import altair as alt
 
+from src.domain.criteria import LABEL_KRITERIA
+from src.domain.profiles import BOBOT_PROFIL, normalisasi_bobot
+
 WARNA_MEREK = [
     "#4F46E5", "#F59E0B", "#0EA5E9", "#EF4444", "#10B981", "#8B5CF6",
     "#EC4899", "#14B8A6", "#F97316", "#84CC16", "#6366F1", "#06B6D4",
@@ -36,6 +39,61 @@ def render_merek(df: pd.DataFrame, judul: str = "Merek laptop yang tersedia") ->
     st.markdown(f"**{judul}**")
     st.altair_chart(grafik, width="stretch")
     st.caption("Satu warna untuk tiap merek.")
+
+
+def render_heatmap_bobot() -> None:
+    """Matriks bobot ternormalisasi (%): profil × kriteria."""
+    kriteria = list(LABEL_KRITERIA)
+    label = {k: LABEL_KRITERIA[k].split(" (")[0] for k in kriteria}
+    baris = [
+        {
+            "Profil": profil,
+            "Kriteria": label[k],
+            "Bobot": round(bobot * 100, 1),
+            "Label": f"{round(bobot * 100)}%",
+        }
+        for profil in BOBOT_PROFIL
+        for k, bobot in normalisasi_bobot(BOBOT_PROFIL[profil]).items()
+    ]
+    tabel = pd.DataFrame(baris)
+
+    dasar = alt.Chart(tabel).encode(
+        x=alt.X(
+            "Kriteria:N",
+            sort=[label[k] for k in kriteria],
+            title=None,
+            axis=alt.Axis(labelAngle=0, labelLimit=130),
+        ),
+        y=alt.Y(
+            "Profil:N",
+            sort=list(BOBOT_PROFIL),
+            title=None,
+            axis=alt.Axis(labelLimit=180),
+        ),
+    )
+    kotak = dasar.mark_rect(stroke="#F7F1E3", strokeWidth=2).encode(
+        color=alt.Color(
+            "Bobot:Q",
+            scale=alt.Scale(domain=[0, 35], range=["#EEF2FF", "#A5B4FC", "#4F46E5"]),
+            legend=None,
+        ),
+        tooltip=[
+            alt.Tooltip("Profil:N"),
+            alt.Tooltip("Kriteria:N"),
+            alt.Tooltip("Bobot:Q", format=".1f", title="Bobot (%)"),
+        ],
+    )
+    teks = dasar.mark_text(fontWeight=600).encode(
+        text=alt.Text("Label:N"),
+        color=alt.condition(
+            alt.datum.Bobot >= 28, alt.value("#F7F1E3"), alt.value("#241F18")
+        ),
+    )
+    st.altair_chart((kotak + teks).properties(height=230), width="stretch")
+    st.caption(
+        "Angka adalah bobot ternormalisasi (%) tiap kriteria. Harga bersifat cost; "
+        "lima kriteria lain benefit. Sel yang lebih gelap berarti bobot lebih besar."
+    )
 
 
 def render_gambaran_data(df: pd.DataFrame) -> None:

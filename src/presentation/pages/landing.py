@@ -2,12 +2,16 @@
 
 import streamlit as st
 
-from src.domain.criteria import LABEL_KRITERIA, SIFAT_KRITERIA
+from src.domain.criteria import LABEL_KRITERIA
 from src.domain.profiles import BOBOT_PROFIL
-from src.presentation.components.charts import render_gambaran_data
+from src.presentation.components.charts import render_gambaran_data, render_heatmap_bobot
 from src.presentation.components.data import muat_data
 from src.presentation.components.html import render_html
-from src.presentation.components.dataset_preview import render_data_bersih, render_data_mentah
+from src.presentation.components.dataset_preview import (
+    render_data_bersih,
+    render_data_mentah,
+    render_perbandingan_data,
+)
 from src.presentation.pages.recommendation import DESKRIPSI_PROFIL
 
 LANGKAH = [
@@ -57,7 +61,9 @@ def _ke_rekomendasi() -> None:
 
 def _kriteria_utama(profil: str, jumlah: int = 2) -> str:
     bobot = sorted(BOBOT_PROFIL[profil].items(), key=lambda item: item[1], reverse=True)
-    return " · ".join(f"{LABEL_KRITERIA[k].split(' (')[0]} {v}%" for k, v in bobot[:jumlah])
+    batas = bobot[min(jumlah, len(bobot)) - 1][1]
+    utama = [(k, v) for k, v in bobot if v >= batas]
+    return " · ".join(f"{LABEL_KRITERIA[k].split(' (')[0]} {v}%" for k, v in utama)
 
 
 def render() -> None:
@@ -109,23 +115,21 @@ def render() -> None:
         "Pengolahan dijalankan sekali di notebook Colab. Aplikasi hanya membaca hasil "
         "CSV bersih, sehingga perhitungan tetap cepat dan dapat direproduksi."
     )
-    tahap_html = "".join(
-        f"""
-        <div class="laptora-step">
-            <span class="nomor">{nomor}</span>
-            <strong>{judul}</strong>
-            <span>{isi}</span>
-        </div>
-        """
-        for nomor, judul, isi in TAHAP_DATA
-    )
-    render_html(f'<div class="laptora-stages">{tahap_html}</div>')
 
-    tab_mentah, tab_bersih = st.tabs(["Data mentah", "Data bersih"])
-    with tab_mentah:
-        render_data_mentah()
-    with tab_bersih:
-        render_data_bersih()
+    render_perbandingan_data()
+
+    st.markdown("**Tahap pembersihan**")
+    tahap_html = "".join(
+        f"<span class='laptora-chip'>{nomor} {judul}</span>" for nomor, judul, _ in TAHAP_DATA
+    )
+    render_html(f'<div class="laptora-flow">{tahap_html}</div>')
+
+    with st.expander("Lihat pratinjau lengkap & unduh CSV"):
+        tab_mentah, tab_bersih = st.tabs(["Data mentah", "Data bersih"])
+        with tab_mentah:
+            render_data_mentah()
+        with tab_bersih:
+            render_data_bersih()
 
     df_bersih = muat_data()
     if df_bersih is not None and not df_bersih.empty:
@@ -145,18 +149,8 @@ def render() -> None:
     )
     render_html(f'<div class="laptora-cards">{kartu_profil}</div>')
 
-    st.markdown("## Kriteria penilaian")
-    st.caption("Harga bersifat cost; kriteria lain benefit. Semua nilai dinormalisasi sebelum dijumlahkan.")
-    kriteria_html = "".join(
-        f"""
-        <div class="laptora-kriteria">
-            <strong>{LABEL_KRITERIA[k].split(' (')[0]}</strong>
-            <span class="laptora-chip">{'Cost' if sifat == 'cost' else 'Benefit'}</span>
-        </div>
-        """
-        for k, sifat in SIFAT_KRITERIA.items()
-    )
-    render_html(f'<div class="laptora-kriteria-grid">{kriteria_html}</div>')
+    st.markdown("### Bobot kriteria per profil")
+    render_heatmap_bobot()
 
     st.markdown("## Kenapa Laptora")
     keunggulan_html = "".join(

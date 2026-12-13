@@ -89,7 +89,7 @@ a[data-testid="stTopNavLink"][aria-current="page"] {
     border: 1px solid #E2D6C0;
     border-bottom: 3px solid #4F46E5;
     padding: 48px 40px;
-    margin-bottom: 24px;
+    margin: -48px 0 24px;
 }
 .laptora-hero h1 { font-size: 2.9rem; line-height: 1.08; margin: 10px 0 16px; }
 .laptora-hero p { color: #6B6355; font-size: 1.05rem; max-width: 620px; margin: 0; }
@@ -168,6 +168,18 @@ a[data-testid="stTopNavLink"][aria-current="page"] {
     letter-spacing: 0.03em;
     padding: 4px 8px;
 }
+.laptora-flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 20px;
+}
+.laptora-compare-arrow {
+    text-align: center;
+    color: #4F46E5;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
 
 .laptora-kriteria-grid {
     display: grid;
@@ -232,7 +244,7 @@ a[data-testid="stTopNavLink"][aria-current="page"] {
 .laptora-score { color: #6B6355; font-size: 0.82rem; text-align: right; }
 
 @media (max-width: 720px) {
-    .laptora-hero { padding: 32px 22px; }
+    .laptora-hero { padding: 32px 22px; margin-top: -24px; }
     .laptora-hero h1 { font-size: 2.1rem; }
     .st-key-footer { padding: 28px calc((100vw - 100%) / 2) 8px; }
     .laptora-steps, .laptora-stages, .laptora-cards, .laptora-kriteria-grid, .laptora-stats { grid-template-columns: 1fr; }

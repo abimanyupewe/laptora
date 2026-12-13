@@ -91,8 +91,8 @@ def render() -> None:
     st.caption("Persentase setelah normalisasi (w_j = W_j / ΣW_j):")
     st.bar_chart(persen, horizontal=True, height=320, color=BOBOT_WARNA, stack=False, sort=False)
     st.caption(
-        "Mahasiswa menekankan harga; Desain & Multimedia menekankan RAM dan GPU; "
-        "Gaming menekankan GPU dan jumlah core."
+        "Mahasiswa menekankan harga; Desain & Multimedia membagi bobot tinggi ke RAM, "
+        "jumlah core, dan GPU; Gaming menekankan GPU dan jumlah core."
     )
 
     st.markdown("## Rumus")

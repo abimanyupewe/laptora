@@ -26,6 +26,17 @@ def test_normalisasi_bobot_total_satu():
         assert pytest.approx(sum(hasil.values())) == 1.0
 
 
+def test_bobot_sesuai_laporan():
+    laporan = {
+        "Mahasiswa": [30, 20, 15, 20, 5, 10],
+        "Desain & Multimedia": [15, 20, 15, 20, 20, 10],
+        "Gaming": [10, 15, 10, 20, 35, 10],
+    }
+    for profil, angka in laporan.items():
+        assert list(BOBOT_PROFIL[profil].values()) == angka
+        assert sum(angka) == 100
+
+
 def test_normalisasi_bobot_menolak_total_nol():
     with pytest.raises(ValueError):
         normalisasi_bobot({"harga": 0})
